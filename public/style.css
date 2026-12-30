@@ -1,0 +1,96 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #F5F7FB;
+  color: #17243A;
+}
+
+header {
+  background: #17243A;
+  color: white;
+  padding: 12px 20px;
+}
+
+header h2 {
+  margin: 0;
+}
+
+main {
+  max-width: 1200px;
+  margin: auto;
+  padding: 20px;
+}
+
+/* White boxes used for search, cards and table */
+.box {
+  background: white;
+  border: 1px solid #E5E7EB;
+  border-radius: 10px;
+  padding: 16px;
+  margin-bottom: 16px;
+}
+
+input {
+  width: 70%;
+  padding: 12px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+}
+
+button {
+  padding: 12px 24px;
+  background: #2563EB;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+/* The three cards sit side by side */
+.cards {
+  display: flex;
+  gap: 16px;
+}
+
+.cards .box {
+  flex: 1;
+}
+
+/* Lets the table scroll sideways on phones */
+.table-box {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th, td {
+  text-align: left;
+  padding: 10px;
+  border-bottom: 1px solid #E5E7EB;
+  white-space: nowrap;
+}
+
+/* Status labels */
+.active,
+.pending {
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+}
+
+.active {
+  background: #DCFCE7;
+  color: #166534;
+}
+
+.pending {
+  background: #FEF3C7;
+  color: #92400E;
+}
