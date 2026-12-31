@@ -4,32 +4,12 @@
 
 body {
   margin: 0;
-<<<<<<< HEAD
-  font-family: Arial, sans-serif;
-=======
   font-family: Inter, "Segoe UI", Arial, sans-serif;
   font-size: 14px;
->>>>>>> dd37a00 (Updated Search My School project)
   background: #F5F7FB;
   color: #17243A;
 }
 
-<<<<<<< HEAD
-header {
-  background: #17243A;
-  color: white;
-  padding: 12px 20px;
-}
-
-header h2 {
-  margin: 0;
-}
-
-main {
-  max-width: 1200px;
-  margin: auto;
-  padding: 20px;
-=======
 .container {
   max-width: 100%;
   margin: auto;
@@ -86,7 +66,6 @@ h1 {
   margin: 0 0 24px;
   color: #64748B;
   line-height: 1.5;
->>>>>>> dd37a00 (Updated Search My School project)
 }
 
 /* White boxes used for search, cards and table */
@@ -98,20 +77,6 @@ h1 {
   margin-bottom: 16px;
 }
 
-<<<<<<< HEAD
-input {
-  width: 70%;
-  padding: 12px;
-  border: 1px solid #ccc;
-  border-radius: 8px;
-}
-
-button {
-  padding: 12px 24px;
-  background: #2563EB;
-  color: white;
-  border: none;
-=======
 /* Search */
 .search-row {
   display: flex;
@@ -140,17 +105,10 @@ input {
 button {
   font: inherit;
   font-weight: bold;
->>>>>>> dd37a00 (Updated Search My School project)
   border-radius: 8px;
   cursor: pointer;
 }
 
-<<<<<<< HEAD
-/* The three cards sit side by side */
-.cards {
-  display: flex;
-  gap: 16px;
-=======
 .btn-primary {
   padding: 11px 24px;
   background: #2563EB;
@@ -178,17 +136,12 @@ button {
 .cards {
   display: flex;
   gap: 12px;
->>>>>>> dd37a00 (Updated Search My School project)
 }
 
 .cards .box {
   flex: 1;
 }
 
-<<<<<<< HEAD
-/* Lets the table scroll sideways on phones */
-.table-box {
-=======
 .cards h2 {
   margin: 0 0 4px;
 }
@@ -240,7 +193,6 @@ button {
 
 /* Lets the table scroll sideways on phones */
 .table-scroll {
->>>>>>> dd37a00 (Updated Search My School project)
   overflow-x: auto;
 }
 
@@ -251,17 +203,11 @@ table {
 
 th, td {
   text-align: left;
-<<<<<<< HEAD
-  padding: 10px;
-=======
   padding: 10px 12px;
->>>>>>> dd37a00 (Updated Search My School project)
   border-bottom: 1px solid #E5E7EB;
   white-space: nowrap;
 }
 
-<<<<<<< HEAD
-=======
 th {
   background: #F8FAFC;
   border-top: 1px solid #E5E7EB;
@@ -307,18 +253,13 @@ td small {
   font-size: 12px;
 }
 
->>>>>>> dd37a00 (Updated Search My School project)
 /* Status labels */
 .active,
 .pending {
   padding: 3px 10px;
   border-radius: 20px;
-<<<<<<< HEAD
-  font-size: 12px;
-=======
   font-size: 11px;
   font-weight: bold;
->>>>>>> dd37a00 (Updated Search My School project)
 }
 
 .active {
@@ -330,8 +271,6 @@ td small {
   background: #FEF3C7;
   color: #92400E;
 }
-<<<<<<< HEAD
-=======
 
 /* Phones */
 @media (max-width: 600px) {
@@ -344,4 +283,3 @@ td small {
 
   .cards { gap: 0; }
 }
->>>>>>> dd37a00 (Updated Search My School project)

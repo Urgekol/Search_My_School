@@ -53,25 +53,11 @@ const schools = [
 ];
 
 
-<<<<<<< HEAD
-// b. Get the HTML elements 
-=======
 // b. Get the HTML elements
->>>>>>> dd37a00 (Updated Search My School project)
 const form = document.getElementById("searchForm");
 const input = document.getElementById("searchInput");
 const message = document.getElementById("message");
 const tableBody = document.getElementById("tableBody");
-<<<<<<< HEAD
-
-
-// c. Show schools in the table 
-function showSchools(list) 
-{
-  let rows = "";
-
-  for (const school of list) 
-=======
 const recordBadge = document.getElementById("recordBadge");
 const showingText = document.getElementById("showingText");
 
@@ -82,20 +68,12 @@ function showSchools(list)
   let rows = "";
 
   for (const school of list)
->>>>>>> dd37a00 (Updated Search My School project)
   {
     // Picking the color of the status label
     const color = school.status === "Active" ? "active" : "pending";
 
     rows = rows + `
       <tr>
-<<<<<<< HEAD
-        <td>${school.id}</td>
-        <td>${school.name}</td>
-        <td>${school.district}</td>
-        <td>${school.principal}</td>
-        <td>${school.enrollment}</td>
-=======
         <td class="school-id">${school.id}</td>
         <td>
           <b>${school.name}</b>
@@ -104,25 +82,10 @@ function showSchools(list)
         <td class="district">${school.district}</td>
         <td>${school.principal}</td>
         <td class="right">${school.enrollment.toLocaleString("en-US")}</td>
->>>>>>> dd37a00 (Updated Search My School project)
         <td><span class="${color}">${school.status}</span></td>
       </tr>`;
   }
 
-<<<<<<< HEAD
-  tableBody.innerHTML = rows;
-}
-
-
-// d. Search 
-function searchSchools() 
-{
-  const text = input.value.trim().toLowerCase();
-
-  if (text === "") 
-  {
-    message.textContent = "Please enter a school name, ID, district, or principal.";
-=======
   if (list.length === 0)
   {
     rows = `<tr><td colspan="6" class="empty">No schools match your search.</td></tr>`;
@@ -156,18 +119,10 @@ function searchSchools()
   {
     message.textContent = "Please enter a school name, ID, district, or principal.";
     showSchools(schools);
->>>>>>> dd37a00 (Updated Search My School project)
 
     return;
   }
 
-<<<<<<< HEAD
-  const results = schools.filter(function (school) 
-  {
-    const details = school.id + " " + school.name + " " + 
-                    school.district + " " + school.principal;
-    
-=======
   message.textContent = "";
 
   const results = schools.filter(function (school) {
@@ -175,25 +130,10 @@ function searchSchools()
     const details = school.id + " " + school.name + " " +
                     school.district + " " + school.principal;
 
->>>>>>> dd37a00 (Updated Search My School project)
     return details.toLowerCase().includes(text);
   });
 
   showSchools(results);
-<<<<<<< HEAD
-
-  message.textContent = results.length + " school(s) found";
-}
-
-
-// e. Events
-
-// Runs on Enter and on the Search button
-form.addEventListener("submit", function (event) 
-{
-  event.preventDefault(); // stop the page from reloading
-  
-=======
 }
 
 
@@ -204,17 +144,12 @@ form.addEventListener("submit", function (event)
 {
   event.preventDefault(); // stop the page from reloading
 
->>>>>>> dd37a00 (Updated Search My School project)
   searchSchools();
 });
 
 // When the box is emptied, show all schools again
 input.addEventListener("input", function () {
-<<<<<<< HEAD
-  if (input.value === "") 
-=======
   if (input.value === "")
->>>>>>> dd37a00 (Updated Search My School project)
   {
     message.textContent = "";
 
@@ -223,10 +158,6 @@ input.addEventListener("input", function () {
 });
 
 
-<<<<<<< HEAD
-// f. Show all schools when the page opens 
-=======
 // g. Show everything when the page opens
 showCounts();
->>>>>>> dd37a00 (Updated Search My School project)
 showSchools(schools);
