@@ -29,9 +29,13 @@
                 <span class="tag">STEP 2</span>
                 <strong>JavaScript catches the submit</strong>
                 <p>A form normally reloads the page. <code>preventDefault()</code> stops that, then the search starts.</p>
-                <pre><code>form.addEventListener("submit", function (event) {
-event.preventDefault();
-searchSchools();
+                
+                <pre>
+                    <code>
+form.addEventListener("submit", function (event) {
+    
+    event.preventDefault();
+    searchSchools();
 });</code></pre>
             </li>
 
@@ -46,10 +50,14 @@ searchSchools();
                 <span class="tag">STEP 4</span>
                 <strong>The array is filtered</strong>
                 <p>Every school is checked one by one. Its ID, name, district and principal are joined, lowercased and compared with the text.</p>
-                <pre><code>const results = schools.filter(function (school) {
-const details = school.id + " " + school.name + " " +
-    school.district + " " + school.principal;
-return details.toLowerCase().includes(text);
+                <pre>
+                    <code>
+const results = schools.filter(function (school) {
+
+    const details = school.id + " " + school.name + " " +
+        school.district + " " + school.principal;
+
+    return details.toLowerCase().includes(text);
 });</code></pre>
             </li>
 
@@ -57,7 +65,8 @@ return details.toLowerCase().includes(text);
                 <span class="tag">STEP 5</span>
                 <strong>The table is redrawn</strong>
                 <p>The matching schools replace the old rows. The record badge and the "Showing" text are updated too.</p>
-                <pre><code>showSchools(results);</code></pre>
+                <pre>
+<code>showSchools(results);</code></pre>
             </li>
         </ol>
 
