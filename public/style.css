@@ -4,11 +4,17 @@
 
 body {
   margin: 0;
+<<<<<<< HEAD
   font-family: Arial, sans-serif;
+=======
+  font-family: Inter, "Segoe UI", Arial, sans-serif;
+  font-size: 14px;
+>>>>>>> dd37a00 (Updated Search My School project)
   background: #F5F7FB;
   color: #17243A;
 }
 
+<<<<<<< HEAD
 header {
   background: #17243A;
   color: white;
@@ -23,6 +29,64 @@ main {
   max-width: 1200px;
   margin: auto;
   padding: 20px;
+=======
+.container {
+  max-width: 100%;
+  margin: auto;
+  padding: 0 20px;
+}
+
+/* Header */
+header {
+  background: white;
+  border-bottom: 1px solid #E5E7EB;
+}
+
+.header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding-top: 12px;
+  padding-bottom: 12px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.brand strong,
+.brand small {
+  display: block;
+}
+
+.brand small {
+  font-size: 11px;
+  color: #64748B;
+}
+
+.logo {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  background: #e8ecf7;
+  border-radius: 8px;
+}
+
+/* Title */
+h1 {
+  margin: 32px 0 8px;
+  font-size: 30px;
+}
+
+.intro {
+  margin: 0 0 24px;
+  color: #64748B;
+  line-height: 1.5;
+>>>>>>> dd37a00 (Updated Search My School project)
 }
 
 /* White boxes used for search, cards and table */
@@ -34,6 +98,7 @@ main {
   margin-bottom: 16px;
 }
 
+<<<<<<< HEAD
 input {
   width: 70%;
   padding: 12px;
@@ -46,22 +111,136 @@ button {
   background: #2563EB;
   color: white;
   border: none;
+=======
+/* Search */
+.search-row {
+  display: flex;
+  gap: 8px;
+}
+
+input {
+  flex: 1;
+  min-width: 0;
+  padding: 12px 14px;
+  font: inherit;
+  border: 1px solid #D1D5DB;
+  border-radius: 8px;
+}
+
+#message {
+  margin: 10px 0 0;
+  color: #B45309;
+}
+
+#message:empty {
+  display: none;
+}
+
+/* Buttons */
+button {
+  font: inherit;
+  font-weight: bold;
+>>>>>>> dd37a00 (Updated Search My School project)
   border-radius: 8px;
   cursor: pointer;
 }
 
+<<<<<<< HEAD
 /* The three cards sit side by side */
 .cards {
   display: flex;
   gap: 16px;
+=======
+.btn-primary {
+  padding: 11px 24px;
+  background: #2563EB;
+  color: white;
+  border: 1px solid #2563EB;
+}
+
+.btn-primary:hover {
+  background: #1D4ED8;
+}
+
+.btn-light {
+  padding: 7px 14px;
+  background: white;
+  color: #17243A;
+  border: 1px solid #E5E7EB;
+  font-size: 12px;
+}
+
+.btn-light:hover {
+  background: #F1F5F9;
+}
+
+/* Cards */
+.cards {
+  display: flex;
+  gap: 12px;
+>>>>>>> dd37a00 (Updated Search My School project)
 }
 
 .cards .box {
   flex: 1;
 }
 
+<<<<<<< HEAD
 /* Lets the table scroll sideways on phones */
 .table-box {
+=======
+.cards h2 {
+  margin: 0 0 4px;
+}
+
+.cards span,
+.muted {
+  color: #64748B;
+  font-size: 12px;
+}
+
+.green  { color: #15803D; }
+.orange { color: #B45309; }
+
+/* Table */
+.table-card {
+  padding: 0;
+  overflow: hidden;
+  margin-bottom: 32px;
+}
+
+.table-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+}
+
+.table-header h3 {
+  margin: 0 0 4px;
+}
+
+.table-header p {
+  margin: 0;
+  color: #64748B;
+  font-size: 12px;
+}
+
+.badge {
+  display: inline-block;
+  white-space: nowrap;
+  margin-left: 8px;
+  padding: 3px 10px;
+  border-radius: 20px;
+  background: #EFF6FF;
+  color: #1D4ED8;
+  font-size: 12px;
+}
+
+/* Lets the table scroll sideways on phones */
+.table-scroll {
+>>>>>>> dd37a00 (Updated Search My School project)
   overflow-x: auto;
 }
 
@@ -72,17 +251,74 @@ table {
 
 th, td {
   text-align: left;
+<<<<<<< HEAD
   padding: 10px;
+=======
+  padding: 10px 12px;
+>>>>>>> dd37a00 (Updated Search My School project)
   border-bottom: 1px solid #E5E7EB;
   white-space: nowrap;
 }
 
+<<<<<<< HEAD
+=======
+th {
+  background: #F8FAFC;
+  border-top: 1px solid #E5E7EB;
+  color: #64748B;
+  font-size: 12px;
+}
+
+td {
+  font-size: 13px;
+}
+
+tbody tr:hover {
+  background: #F8FAFC;
+}
+
+td small {
+  display: block;
+  margin-top: 2px;
+  color: #64748B;
+}
+
+.right { text-align: right; }
+
+.school-id {
+  font-family: Consolas, monospace;
+  font-weight: bold;
+  color: #1E3A5F;
+}
+
+.district { color: #64748B; }
+
+.empty {
+  text-align: center;
+  padding: 32px;
+  color: #64748B;
+}
+
+.table-footer {
+  margin: 0;
+  padding: 12px 16px;
+  background: #F8FAFC;
+  color: #64748B;
+  font-size: 12px;
+}
+
+>>>>>>> dd37a00 (Updated Search My School project)
 /* Status labels */
 .active,
 .pending {
   padding: 3px 10px;
   border-radius: 20px;
+<<<<<<< HEAD
   font-size: 12px;
+=======
+  font-size: 11px;
+  font-weight: bold;
+>>>>>>> dd37a00 (Updated Search My School project)
 }
 
 .active {
@@ -94,3 +330,18 @@ th, td {
   background: #FEF3C7;
   color: #92400E;
 }
+<<<<<<< HEAD
+=======
+
+/* Phones */
+@media (max-width: 600px) {
+  h1 { font-size: 24px; }
+
+  .search-row,
+  .cards {
+    flex-direction: column;
+  }
+
+  .cards { gap: 0; }
+}
+>>>>>>> dd37a00 (Updated Search My School project)

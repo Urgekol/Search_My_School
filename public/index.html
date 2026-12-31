@@ -5,6 +5,7 @@
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <title>School Directory</title>
         <link rel="stylesheet" href="style.css">
+<<<<<<< HEAD
     </head>
 
     <body>
@@ -52,5 +53,86 @@
         </main>
 
         <script src="index.js"></script>
+=======
+        <link rel="stylesheet" href="how_it_works/overlayStyle.css">
+    </head>
+
+    <body>
+        <header>
+            <div class="container header-row">
+                <div class="brand">
+                    <span class="logo" aria-hidden="true">🏫</span>
+                    <div>
+                        <strong>School Directory</strong>
+                        <small>School records search</small>
+                    </div>
+                </div>
+                <button type="button" id="howButton" class="btn-light">How It Works</button>
+            </div>
+        </header>
+
+        <main class="container">
+
+            <h1>Find School Records Easily.</h1>
+            <p class="intro">
+                Explore a collection of school records using a simple search.<br>
+                Search by school name, school ID, district, or principal.
+            </p>
+
+            <form id="searchForm" class="box">
+                <div class="search-row">
+                    <input type="search" id="searchInput" aria-label="Search schools"
+                        placeholder="Search by school name, ID, district, principal...">
+                    <button type="submit" class="btn-primary">Search</button>
+                </div>
+                <p id="message" role="status"></p>
+            </form>
+
+            <div class="cards">
+                <div class="box">
+                    <h2 id="totalCount">0</h2><span>Total Schools</span>
+                </div>
+                <div class="box">
+                    <h2 id="activeCount" class="green">0</h2><span>Active Schools</span>
+                </div>
+                <div class="box">
+                    <h2 id="pendingCount" class="orange">0</h2><span>Audit Pending</span>
+                </div>
+            </div>
+
+            <section class="box table-card">
+                <div class="table-header">
+                    <div>
+                        <h3>School Records <span id="recordBadge" class="badge"></span></h3>
+                        <p>Browse the available school records.</p>
+                    </div>
+                    <span id="showingText" class="muted"></span>
+                </div>
+
+                <!-- Table for displaying school records -->
+                <div class="table-scroll">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>School ID</th>
+                                <th>School Name</th>
+                                <th>District</th>
+                                <th>Principal</th>
+                                <th class="right">Enrollment</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="tableBody"></tbody>
+                    </table>
+                </div>
+
+                <p class="table-footer">Showing sample records · Table scrolls horizontally on small screens.</p>
+            </section>
+        </main>
+
+        <script src="index.js"></script>
+        <script src="how_it_works/overlay.js"></script>
+>>>>>>> dd37a00 (Updated Search My School project)
     </body>
 </html>

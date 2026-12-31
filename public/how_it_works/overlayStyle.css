@@ -1,0 +1,130 @@
+/* "How It Works" overlay */
+dialog {
+  width: min(720px, 94vw);
+  max-height: 90vh;
+  padding: 0;
+  border: 2px solid #6366F1;
+  border-radius: 14px;
+  color: #17243A;
+}
+
+dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.dialog-body {
+  overflow-y: auto;
+  min-height: 0;
+}
+
+.dialog-header,
+.dialog-footer {
+  flex-shrink: 0;
+}
+
+dialog::backdrop {
+  background: rgba(15, 23, 42, 0.45);
+}
+
+.dialog-header,
+.dialog-footer {
+  padding: 14px 20px;
+  background: #F8FAFC;
+}
+
+.dialog-header { border-bottom: 1px solid #E5E7EB; }
+
+.dialog-header h2 {
+  margin: 4px 0 0;
+  font-size: 18px;
+}
+
+.dialog-body { padding: 4px 20px 20px; }
+
+.dialog-body h3 {
+  margin: 20px 0 10px;
+  font-size: 14px;
+}
+
+.dialog-footer {
+  border-top: 1px solid #E5E7EB;
+  text-align: right;
+}
+
+.tag {
+  color: #2563EB;
+  font-size: 11px;
+}
+
+.dialog-body p {
+  margin: 6px 0;
+  line-height: 1.6;
+}
+
+.dialog-body code {
+  font-family: Consolas, monospace;
+  color: #1D4ED8;
+}
+
+.summary,
+.example {
+  padding: 8px 14px;
+  background: #EFF6FF;
+  border-radius: 8px;
+}
+
+.summary { margin-top: 16px !important; }
+
+.steps {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.step,
+.fn {
+  border: 1px solid #E5E7EB;
+  border-radius: 8px;
+  padding: 12px;
+  margin-bottom: 8px;
+}
+
+.step strong {
+  display: block;
+  margin-top: 4px;
+}
+
+pre {
+  margin: 8px 0 0;
+  padding: 10px;
+  overflow-x: auto;
+  background: #F1F5F9;
+  border-radius: 6px;
+  font-size: 12px;
+}
+
+.terms {
+  grid-template-columns: 150px 1fr;
+  margin: 0;
+  line-height: 1.5;
+}
+
+dl.terms { display: grid; gap: 10px 14px; }
+.terms dd { margin: 0; }
+
+.fn > code {
+  font-weight: bold;
+}
+
+.fn small { color: #64748B; }
+
+/* Phones */
+@media (max-width: 600px) {
+  dl.terms {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+
+  .terms dd { margin-bottom: 8px; }
+}

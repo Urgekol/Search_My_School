@@ -53,11 +53,16 @@ const schools = [
 ];
 
 
+<<<<<<< HEAD
 // b. Get the HTML elements 
+=======
+// b. Get the HTML elements
+>>>>>>> dd37a00 (Updated Search My School project)
 const form = document.getElementById("searchForm");
 const input = document.getElementById("searchInput");
 const message = document.getElementById("message");
 const tableBody = document.getElementById("tableBody");
+<<<<<<< HEAD
 
 
 // c. Show schools in the table 
@@ -66,21 +71,45 @@ function showSchools(list)
   let rows = "";
 
   for (const school of list) 
+=======
+const recordBadge = document.getElementById("recordBadge");
+const showingText = document.getElementById("showingText");
+
+
+// c. Show schools in the table
+function showSchools(list)
+{
+  let rows = "";
+
+  for (const school of list)
+>>>>>>> dd37a00 (Updated Search My School project)
   {
     // Picking the color of the status label
     const color = school.status === "Active" ? "active" : "pending";
 
     rows = rows + `
       <tr>
+<<<<<<< HEAD
         <td>${school.id}</td>
         <td>${school.name}</td>
         <td>${school.district}</td>
         <td>${school.principal}</td>
         <td>${school.enrollment}</td>
+=======
+        <td class="school-id">${school.id}</td>
+        <td>
+          <b>${school.name}</b>
+          <small>Grades ${school.grades} · ${school.type}</small>
+        </td>
+        <td class="district">${school.district}</td>
+        <td>${school.principal}</td>
+        <td class="right">${school.enrollment.toLocaleString("en-US")}</td>
+>>>>>>> dd37a00 (Updated Search My School project)
         <td><span class="${color}">${school.status}</span></td>
       </tr>`;
   }
 
+<<<<<<< HEAD
   tableBody.innerHTML = rows;
 }
 
@@ -93,19 +122,65 @@ function searchSchools()
   if (text === "") 
   {
     message.textContent = "Please enter a school name, ID, district, or principal.";
+=======
+  if (list.length === 0)
+  {
+    rows = `<tr><td colspan="6" class="empty">No schools match your search.</td></tr>`;
+  }
+
+  tableBody.innerHTML = rows;
+  recordBadge.textContent = list.length + " Records";
+  showingText.textContent = list.length === schools.length
+    ? "Showing all schools"
+    : "Showing " + list.length + " of " + schools.length;
+}
+
+
+// d. Fill the three cards from the data
+function showCounts()
+{
+  const active = schools.filter(school => school.status === "Active").length;
+
+  document.getElementById("totalCount").textContent = schools.length;
+  document.getElementById("activeCount").textContent = active;
+  document.getElementById("pendingCount").textContent = schools.length - active;
+}
+
+
+// e. Search
+function searchSchools()
+{
+  const text = input.value.trim().toLowerCase();
+
+  if (text === "")
+  {
+    message.textContent = "Please enter a school name, ID, district, or principal.";
+    showSchools(schools);
+>>>>>>> dd37a00 (Updated Search My School project)
 
     return;
   }
 
+<<<<<<< HEAD
   const results = schools.filter(function (school) 
   {
     const details = school.id + " " + school.name + " " + 
                     school.district + " " + school.principal;
     
+=======
+  message.textContent = "";
+
+  const results = schools.filter(function (school) {
+
+    const details = school.id + " " + school.name + " " +
+                    school.district + " " + school.principal;
+
+>>>>>>> dd37a00 (Updated Search My School project)
     return details.toLowerCase().includes(text);
   });
 
   showSchools(results);
+<<<<<<< HEAD
 
   message.textContent = results.length + " school(s) found";
 }
@@ -118,12 +193,28 @@ form.addEventListener("submit", function (event)
 {
   event.preventDefault(); // stop the page from reloading
   
+=======
+}
+
+
+// f. Events
+
+// Runs on Enter and on the Search button
+form.addEventListener("submit", function (event)
+{
+  event.preventDefault(); // stop the page from reloading
+
+>>>>>>> dd37a00 (Updated Search My School project)
   searchSchools();
 });
 
 // When the box is emptied, show all schools again
 input.addEventListener("input", function () {
+<<<<<<< HEAD
   if (input.value === "") 
+=======
+  if (input.value === "")
+>>>>>>> dd37a00 (Updated Search My School project)
   {
     message.textContent = "";
 
@@ -132,5 +223,10 @@ input.addEventListener("input", function () {
 });
 
 
+<<<<<<< HEAD
 // f. Show all schools when the page opens 
+=======
+// g. Show everything when the page opens
+showCounts();
+>>>>>>> dd37a00 (Updated Search My School project)
 showSchools(schools);

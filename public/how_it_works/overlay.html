@@ -1,0 +1,127 @@
+<!-- "How It Works" overlay -->
+<dialog id="howDialog" aria-labelledby="howTitle">
+
+    <div class="dialog-header">
+        <span class="tag">TECHNICAL OVERVIEW</span>
+        <h2 id="howTitle">How the Search Implementation Works</h2>
+    </div>
+
+    <div class="dialog-body">
+        <p class="summary">
+            All 50 schools are stored in a JavaScript array called <code>schools</code>.
+            Searching happens inside the browser: there is no server or database.
+            JavaScript picks the matching schools and redraws the table.
+        </p>
+
+        <h3>Search Workflow</h3>
+        <ol class="steps">
+
+            <li class="step">
+                <span class="tag">STEP 1</span>
+
+                <strong>The user types and submits</strong>
+
+                <p>Pressing <b>Enter</b> or clicking <b>Search</b> submits the form. Typing alone does not search.</p>
+                <pre><code>&lt;form id="searchForm"&gt; ... &lt;/form&gt;</code></pre>
+            </li>
+
+            <li class="step">
+                <span class="tag">STEP 2</span>
+                <strong>JavaScript catches the submit</strong>
+                <p>A form normally reloads the page. <code>preventDefault()</code> stops that, then the search starts.</p>
+                <pre><code>form.addEventListener("submit", function (event) {
+event.preventDefault();
+searchSchools();
+});</code></pre>
+            </li>
+
+            <li class="step">
+                <span class="tag">STEP 3</span>
+                <strong>The typed text is cleaned</strong>
+                <p>Extra spaces at both ends are removed and the text is made lowercase. If nothing is left, a message asks for input and all schools are shown.</p>
+                <pre><code>const text = input.value.trim().toLowerCase();</code></pre>
+            </li>
+
+            <li class="step">
+                <span class="tag">STEP 4</span>
+                <strong>The array is filtered</strong>
+                <p>Every school is checked one by one. Its ID, name, district and principal are joined, lowercased and compared with the text.</p>
+                <pre><code>const results = schools.filter(function (school) {
+const details = school.id + " " + school.name + " " +
+    school.district + " " + school.principal;
+return details.toLowerCase().includes(text);
+});</code></pre>
+            </li>
+
+            <li class="step">
+                <span class="tag">STEP 5</span>
+                <strong>The table is redrawn</strong>
+                <p>The matching schools replace the old rows. The record badge and the "Showing" text are updated too.</p>
+                <pre><code>showSchools(results);</code></pre>
+            </li>
+        </ol>
+
+        <h3>Worked Example</h3>
+        <div class="example">
+            <p>You type <code>"  Riverside "</code> and press Enter.</p>
+            <p>It is cleaned to <code>"riverside"</code>.</p>
+            <p>All 50 schools are checked and 4 contain that word.</p>
+            <p>The table shows those 4 and says <b>Showing 4 of 50</b>.</p>
+        </div>
+
+        <h3>Searching Terms, Defined</h3>
+        <dl class="terms">
+            <dt><code>filter()</code></dt>
+            <dd>Goes through an array and makes a new array with only the items that pass a test. The original list stays unchanged.</dd>
+            <dt><code>includes()</code></dt>
+            <dd>Checks if one piece of text is inside another. It answers <code>true</code> or <code>false</code>.</dd>
+            <dt><code>toLowerCase()</code></dt>
+            <dd>Turns all letters into small letters, so "OAK", "Oak" and "oak" give the same result.</dd>
+            <dt><code>trim()</code></dt>
+            <dd>Removes spaces from the start and end of the text.</dd>
+            <dt><code>Partial match</code></dt>
+            <dd>Part of a word is enough. "oak" finds "Oakridge High School".</dd>
+            <dt><code>Multi-field search</code></dt>
+            <dd>One search box checks four details: ID, name, district and principal.</dd>
+        </dl>
+
+        <h3>Vanilla JS Function Breakdown</h3>
+        <div class="functions">
+
+            <div class="fn">
+                <code>showSchools(list)</code>
+                <p>Builds one table row for each school in the list, picks the green or yellow status label, and updates the counts above the table. An empty list shows "No schools match your search".</p>
+                <small><b>Runs:</b> on page load, after a search, and when the box is emptied.</small>
+            </div>
+
+            <div class="fn">
+                <code>showCounts()</code>
+                <p>Counts the total and active schools. Audit Pending is the total minus the active ones.</p>
+                <small><b>Runs:</b> once, when the page opens.</small>
+            </div>
+
+            <div class="fn">
+                <code>searchSchools()</code>
+                <p>Cleans the typed text, filters the array and sends the results to <code>showSchools()</code>.</p>
+                <small><b>Runs:</b> each time the form is submitted.</small>
+            </div>
+
+            <div class="fn">
+                <code>"input" event listener</code>
+                <p>If the box is now empty, it clears the message and shows all schools again.</p>
+                <small><b>Runs:</b> whenever the text in the search box changes.</small>
+            </div>
+
+            <div class="fn">
+                <code>"click" event listener</code>
+                <p>Opens this window using <code>showModal()</code>. It lives in <code>how_it_works/overlay.js</code>.</p>
+                <small><b>Runs:</b> when "How It Works" is clicked.</small>
+            </div>
+
+        </div>
+    </div>
+
+    <form method="dialog" class="dialog-footer">
+        <button class="btn-light">Close</button>
+    </form>
+</dialog>
